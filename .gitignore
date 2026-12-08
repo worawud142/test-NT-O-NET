@@ -1,0 +1,6 @@
+.DS_Store
+.openai/
+.vercel/
+.env
+.env.*
+__pycache__/

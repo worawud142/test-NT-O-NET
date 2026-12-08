@@ -1,0 +1,12 @@
+@s1
+ม.3/4|A study group moved meetings from lunch to after school. More members attended, but bus schedules meant that some had to leave early. Which statement is supported?|Attendance improved after the move, though some members could not stay for the whole meeting.|All members could stay longer after the move.~Fewer members attended after school.~Bus schedules no longer affected the meetings.|เลือกข้อความที่เก็บทั้งผลที่ดีขึ้นและข้อจำกัด
+@s2
+ม.3/1|Put the sign-up steps in order. The form must be submitted before a confirmation message appears, and you need that message to collect your badge.|3, 1, 4, 2|Submit the completed form.~Show the confirmation message and collect your badge.~Fill in the required fields.~Wait for the confirmation message.|กรอก ส่ง รอข้อความ แล้วแสดงเพื่อรับป้าย
+@s3
+ม.3/2|Your classmates cannot decide which times work for a meeting. Which request would help solve the problem politely?|Could everyone mark the times they are free on this shared schedule?|Could everyone leave the schedule blank?~Please pick a topic before anyone checks the date.~Would you turn off your calendars for the week?|ขอให้สมาชิกแสดงเวลาว่างเพื่อหาเวลาที่ตรงกัน
+@s4
+ม.3/2|The school moved a bike rack under a roof. More students used it on rainy days, but the rack filled by 8 a.m. The council proposed a second rack. Which summary captures the main points?|Shelter increased use on rainy days, creating a need for more bike parking.|The school removed bike parking because of rain.~A second rack reduced the number of students who cycled.~The old rack was empty at 8 a.m. on rainy days.|สรุปความนิยมหลังย้ายและความต้องการที่จอดเพิ่ม
+@s5
+ม.3/1|At an English-language conference, you did not catch the room number. What is the most appropriate response to the organiser?|Excuse me, would you mind repeating the room number?|Say the number again and speak up this time.~Where are the people who can tell me something useful?~I will go anywhere unless you stop me.|ขอให้กล่าวซ้ำโดยเจาะจงข้อมูลและใช้ถ้อยคำสุภาพ||ต 1.2 ม.3/2
+@s6
+ม.3/1|A learner uses English words in Thai-like order and writes “I very like this book.” Which advice explains the usual English order?|Write “I like this book very much,” with “very much” after the object.|Write “I very much this book like,” with the verb last.~Write “This I very book like,” putting “very” before the noun.~Write “I like very this book,” putting “very” before the article.|รูปธรรมชาติในการสื่อความชอบคือ “like … very much”||ต 1.2 ม.3/2

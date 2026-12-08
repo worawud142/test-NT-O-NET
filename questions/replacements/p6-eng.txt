@@ -1,0 +1,12 @@
+@s1
+ป.6/3|A sign beside a school door says “USE OTHER ENTRANCE.” What should a visitor do?|Enter through a different door.|Wait inside this room.~Leave all bags outside the school.~Ask someone to close every door.|Other entrance หมายถึงทางเข้าอีกทาง
+@s2
+ป.6/2|The teacher is talking and you need to leave the room briefly. Which request is most suitable?|May I step outside for a moment, please?|You must go outside now.~Where did you go yesterday?~I can open your bag for you.|May I เป็นรูปขออนุญาตสุภาพ
+@s3
+ป.6/2|The sports list says: blue team 16 students, yellow team 12, and red team 19. Which row shows Blue / Yellow / Red correctly?|16 / 12 / 19|12 / 16 / 19~16 / 19 / 12~19 / 12 / 16|จับคู่จำนวนกับทีมตามลำดับที่กำหนด
+@s4
+-|Some children in the United States look for painted or chocolate eggs during a spring celebration. Which celebration is this activity usually associated with?|Easter|Halloween~Independence Day~New Year's Eve|Easter egg hunts เป็นกิจกรรมที่พบในเทศกาลอีสเตอร์
+@s5
+ป.6/1|Thai often places a color after a noun, as in “รองเท้าสีดำ”. Which phrase uses the usual English order?|black shoes|shoes black~shoes in black are~black are shoes|ภาษาอังกฤษในวลีนี้ใช้ black ขยายหน้า shoes
+@s6
+-|You have finished an exercise but are unsure about question five. What should you say to the teacher?|Could you explain question five again, please?|Give me full marks today.~When does the bus leave?~My friend has five pencils.|ขอคำอธิบายในชั้นเรียนโดยระบุข้อที่สงสัย

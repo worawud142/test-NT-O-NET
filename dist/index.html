@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="สร้าง คัดเลือก และตรวจผังข้อสอบ NT และ O-NET ปีการศึกษา 2569">
+<title>ห้องออกข้อสอบ</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="blueprints.js"></script>
+<script defer src="authored-questions.js"></script>
+<script defer src="exam-pdf.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#bank-title">ไปที่คลังข้อสอบ</a>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"></span><span>ห้องออกข้อสอบ<small>ปีการศึกษา 2569</small></span></a>
+  <p class="nav-label">เลือกระดับและวิชา</p>
+  <nav id="subjects" aria-label="เลือกผังข้อสอบ"></nav>
+  <div class="mobile-subject"><label for="subject-picker">ระดับและวิชา</label><select id="subject-picker"></select></div>
+  <p class="storage">บันทึกในเบราว์เซอร์นี้</p>
+</aside>
+<main id="main">
+  <header class="top">
+    <div class="crumb">จัดชุดข้อสอบ <span aria-hidden="true">/</span> <strong id="crumb"></strong></div>
+    <details class="file-menu" id="file-menu">
+      <summary class="button">ไฟล์งาน <span class="chevron" aria-hidden="true"></span></summary>
+      <div class="actions">
+        <button id="import" class="menu-item" type="button">นำเข้าไฟล์งาน</button>
+        <button id="backup" class="menu-item" type="button">ส่งไฟล์ให้กรรมการ</button>
+        <a id="portable" class="menu-item" href="exam-blueprint-offline.html" download>ดาวน์โหลดเว็บสำหรับกรรมการ</a>
+      </div>
+    </details>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </header>
+  <div class="body">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p id="hero-tag"></p><h1 id="hero-title" tabindex="-1"></h1><p id="hero-description"></p></div>
+      <div class="hero-progress">
+        <span class="hero-caption" id="hero-progress-label">ความคืบหน้าตามผัง</span>
+        <div class="hero-count"><strong id="hero-matched"></strong><span id="hero-target"></span></div>
+        <progress id="progress" aria-labelledby="hero-progress-label"></progress>
+      </div>
+    </section>
+    <section id="metrics" class="metrics" aria-label="ภาพรวมชุดข้อสอบ"></section>
+    <div class="workspace">
+      <section class="panel bank" id="bank" aria-labelledby="bank-title">
+        <div class="panel-head"><div><h2 id="bank-title" tabindex="-1">คลังข้อสอบ</h2><p id="bank-description"></p></div><button class="button" id="add" type="button">+ เพิ่มข้อสอบ</button></div>
+        <div class="toolbar">
+          <div id="tabs" class="tabs" aria-label="กรองตามสถานะ"></div>
+          <div class="filters">
+            <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="ค้นหาโจทย์หรือตัวชี้วัด" aria-label="ค้นหาข้อสอบ"></label>
+            <select id="standard-filter" aria-label="กรองตามมาตรฐาน"></select>
+          </div>
+          <div class="results"><span id="result-count" aria-live="polite"></span><button class="text-button" id="clear-filters" type="button" hidden>ล้างตัวกรอง</button></div>
+        </div>
+        <div id="questions"></div>
+      </section>
+      <section class="panel compliance" id="compliance" aria-labelledby="compliance-title">
+        <div class="panel-head"><div><h2 id="compliance-title">ตรวจตามผังข้อสอบ</h2><p id="progress-label"></p></div></div>
+        <div class="export">
+          <p id="export-note" aria-live="polite"></p>
+          <button class="button review-set" id="view-selected" type="button">ดูชุดข้อสอบที่เลือก</button>
+          <div class="print-actions">
+            <button class="button primary" id="export" type="button" aria-describedby="export-note">ข้อสอบ PDF</button>
+            <button class="button" id="print-key" type="button" aria-describedby="export-note">เฉลย PDF</button>
+          </div>
+        </div>
+        <div class="standards-heading">โควตารายมาตรฐาน</div>
+        <div id="checks"></div>
+      </section>
+    </div>
+    <footer id="source"></footer>
+  </div>
+</main>
+</div>
+<a class="mobile-check button" id="mobile-check" href="#compliance">ตรวจผังข้อสอบ</a>
+<dialog id="replacement-dialog" aria-labelledby="replacement-title">
+  <header class="dialog-head">
+    <div><h2 id="replacement-title" tabindex="-1">ข้อสอบทดแทน</h2><p id="replacement-context"></p></div>
+    <button class="button" id="replacement-close" type="button" aria-label="ปิดข้อสอบทดแทน">×</button>
+  </header>
+  <p id="replacement-count" class="replacement-count" role="status"></p>
+  <div id="replacement-content" class="replacement-content"></div>
+  <div class="dialog-foot replacement-actions" id="replacement-actions">
+    <button class="button" id="replacement-add" type="button" hidden>เพิ่มข้อในโควตานี้</button>
+    <button class="button" id="replacement-reroll" type="button">ดูข้อทดแทนเพิ่ม</button>
+  </div>
+</dialog>
+<dialog id="editor">
+<form id="form">
+  <header class="dialog-head"><div><h2 id="editor-title">เพิ่มข้อสอบ</h2><p id="editor-context"></p></div><button class="button" id="close" type="button" aria-label="ปิด">×</button></header>
+  <div class="form-fields">
+    <label>มาตรฐานและรูปแบบข้อสอบ<select id="slot" required></select></label>
+    <label>ตัวชี้วัด<select id="indicator" required></select></label>
+    <p id="indicator-detail" class="hint"></p>
+    <label id="linked-label" hidden>ตัวชี้วัดร่วมตามผัง<select id="linked"></select></label>
+    <label>โจทย์<textarea id="prompt" required rows="4" maxlength="12000"></textarea></label>
+    <label id="options-label">ตัวเลือกหรือรายการ (หนึ่งรายการต่อบรรทัด)<textarea id="options" rows="4" maxlength="12000"></textarea></label>
+    <label>เฉลย / แนวการให้คะแนน<textarea id="answer" required rows="3" maxlength="12000"></textarea><small id="answer-help"></small></label>
+    <label>คำอธิบายเฉลยหรือเกณฑ์ตรวจ<textarea id="rationale" rows="2" maxlength="12000"></textarea></label>
+    <label>บทอ่านสำหรับผู้คุมสอบ (ถ้ามี)<textarea id="script" rows="2" maxlength="12000"></textarea><small>บทอ่านจะแสดงในเฉลยและซ่อนในฉบับนักเรียน</small></label>
+  </div>
+  <div class="dialog-foot"><p id="form-error" role="alert"></p><button class="button primary" type="submit">บันทึกข้อสอบ</button></div>
+</form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

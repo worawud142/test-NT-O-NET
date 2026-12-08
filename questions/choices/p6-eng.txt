@@ -1,0 +1,12 @@
+@s1
+ป.6/3|A sign outside a room reads “PLEASE WAIT HERE.” What should you do?|Stay at the sign until someone calls you.|Enter the room immediately.~Close the building for the day.~Ask all other people to leave.|Wait here หมายถึงให้รอที่ตำแหน่งนั้น
+@s2
+ป.6/3|Your friend is carrying a heavy backpack and says it is hard to open the door. What should you say to offer help?|Would you like me to open the door for you?|May I wear your backpack tomorrow?~Can you close the door for me now?~Would you like to buy a new backpack?|เสนอความช่วยเหลือตรงกับปัญหา
+@s3
+ป.6/2|A note says Kim brings two boxes on Tuesday and four on Thursday. Which row matches the note?|Tuesday: 2 / Thursday: 4|Tuesday: 4 / Thursday: 2~Tuesday: 2 / Thursday: 2~Tuesday: 4 / Thursday: 4|จับคู่วันและจำนวนตามข้อความ
+@s4
+-|In some English-speaking countries, people count down to midnight on December 31. What are they welcoming?|The New Year.|The start of a school day.~A summer sports match.~The end of a birthday lunch.|เวลาเที่ยงคืนจากวันที่ 31 ธันวาคมเข้าสู่วันปีใหม่
+@s5
+ป.6/1|Which phrase uses the usual English word order for “กระเป๋าใบเล็กสีน้ำเงิน”?|a small blue bag|a bag small blue~a blue bag small~small bag a blue|คำขยาย small blue อยู่หน้าคำนาม bag โดยขนาดมาก่อนสี
+@s6
+-|You need to borrow the classroom scissors for a project. What should you ask the teacher?|May I borrow the scissors for my project, please?|Why did you cut my paper yesterday?~Where can I catch the school bus?~Please give everyone the same project.|คำขอระบุอุปกรณ์และเหตุผลในบริบทโรงเรียน
