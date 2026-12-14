@@ -1,6 +1,7 @@
 "use strict";
 
 const { blueprints, formats } = window.examData;
+const authoredQuestions = new Map(window.authoredExamQuestions.map(q => [q.id, q]));
 const byId = id => document.getElementById(id);
 const storageKey = "thai-exam-blueprint-2569-v1";
 const validStates = ["pending", "chosen", "rejected"];
@@ -43,7 +44,7 @@ try {
   showMessage("เปิดข้อมูลเดิมไม่ได้ สามารถนำเข้าไฟล์งานที่สำรองไว้ได้");
 }
 const savedIds = new Set(state.items.map(q => q.id));
-state.items.unshift(...window.authoredExamQuestions.filter(q => !savedIds.has(q.id)).map(q => ({ ...q })));
+state.items.unshift(...[...authoredQuestions.values()].filter(q => !savedIds.has(q.id)).map(q => ({ ...q })));
 
 function el(tag, options = {}, ...children) {
   const element = document.createElement(tag);
@@ -175,7 +176,7 @@ function render() {
   byId("hero-tag").textContent = b.level + " · ปีการศึกษา 2569";
   byId("hero-title").textContent = b.subject;
   byId("hero-title").tabIndex = -1;
-  byId("hero-description").textContent = b.time ? "ชุดสอบ " + b.total + " ข้อ · 100 คะแนน · " + b.time + " นาที" : "ชุดสอบ " + b.total + " ข้อ · 100 คะแนน";
+  byId("hero-description").textContent = (b.sourceTotal ? "ชุดฝึกสอบ " : "ชุดสอบ ") + b.total + " ข้อ · 100 คะแนน" + (b.time ? " · " + b.time + " นาที" : "");
   const pending = questions.filter(q => q.status === "pending").length;
   const rejected = questions.filter(q => q.status === "rejected").length;
   const metrics = [
@@ -193,7 +194,9 @@ function render() {
       label, el("span", { class: "tab-count", text: count }))));
   renderQuestions();
   renderChecks(b, status);
-  byId("source").textContent = "อ้างอิง " + b.source + (b.note ? " · " + b.note : "");
+  byId("source").textContent = "อ้างอิง " + b.source + (b.sourceTotal ?
+    " · ผังต้นฉบับ " + b.sourceTotal + " ข้อ เว็บไซต์ปรับโควตาและคะแนนเป็นชุดฝึกสอบ " + b.total + " ข้อ" : "") +
+    (b.note ? " · " + b.note : "");
   byId("backup").disabled = !questions.length;
 }
 
@@ -238,7 +241,7 @@ function renderQuestions() {
   }
   byId("questions").replaceChildren(...shown.map(q => {
     const slot = b.slots.find(s => s.id === q.slot);
-    const details = answerDetails(q, slot, "ดูเฉลยและบันทึกการตรวจ");
+    const details = answerDetails(q, slot, b, "ดูเฉลยและบันทึกการตรวจ");
     details.open = openAnswers.has(q.id);
     details.addEventListener("toggle", () => details.open ? openAnswers.add(q.id) : openAnswers.delete(q.id));
     const note = el("input", { type: "text", maxlength: "2000", placeholder: "เหตุผลหรือข้อเสนอแนะ", "aria-label": "บันทึกการตรวจ" });
@@ -276,7 +279,9 @@ function renderQuestions() {
       el("span", { class: "tag", text: formats[slot.format].points[b.id] + " คะแนน" }));
     if (numbering.has(q.id)) tags.prepend(el("span", { class: "tag test-number", text: "ข้อที่ " + numbering.get(q.id) }));
     if (q.linked) tags.append(el("span", { class: "tag", text: "ร่วม " + q.linked }));
-    if (q.alternate) tags.append(el("span", { class: "tag", text: "ข้อสำรอง" }));
+    const authored = authoredQuestions.get(q.id);
+    const alternate = authored?.slot === q.slot ? authored.alternate : q.alternate;
+    if (alternate) tags.append(el("span", { class: "tag", text: "ข้อสำรอง" }));
     if (q.sample) tags.append(el("span", { class: "tag", text: "ตัวอย่าง · ไม่นับในชุดสอบ" }));
     const article = el("article", { class: "question", "data-question": q.id }, tags, el("h3", { text: q.prompt }));
     if (q.options.length) article.append(questionOptions(q, slot));
@@ -290,9 +295,20 @@ function questionOptions(q, slot) {
   return el("ol", { class: compact ? "compact-options" : "" }, ...q.options.map(t => el("li", { text: t })));
 }
 
-function answerDetails(q, slot, label) {
+function markingRationale(q, slot, b) {
+  const originalPoints = b.sourceRubricPoints?.[slot.format];
+  const authored = authoredQuestions.get(q.id);
+  if (!q.rationale || !originalPoints || authored?.slot !== slot.id || authored.rationale !== q.rationale) return q.rationale;
+  // Keep authored source rubrics compatible with saved reviews. Scale their explicit point values for display.
+  const points = formats[slot.format].points[b.id];
+  return q.rationale.replace(/(?<![\d.])\d+(?:\.\d+)?(?= คะแนน)/g, score =>
+    String(Number((Number(score) * points / originalPoints).toFixed(3))));
+}
+
+function answerDetails(q, slot, b, label) {
   const details = el("details", {}, el("summary", { text: label }), el("p", { text: displayAnswer(q, slot) }));
-  if (q.rationale) details.append(el("p", { text: q.rationale }));
+  const rationale = markingRationale(q, slot, b);
+  if (rationale) details.append(el("p", { text: rationale }));
   if (q.script) details.append(el("p", {}, el("strong", { text: "บทอ่านสำหรับผู้คุมสอบ" }), "\n" + q.script));
   return details;
 }
@@ -422,7 +438,7 @@ function appendReplacements(moveFocus = false) {
         el("span", { text: indicator }), el("span", { text: generated ? "โจทย์ที่สร้างใหม่" : caption })),
       heading);
     if (q.options.length) article.append(questionOptions(q, slot));
-    article.append(answerDetails(q, slot, "ดูเฉลยและเกณฑ์ให้คะแนน"));
+    article.append(answerDetails(q, slot, b, "ดูเฉลยและเกณฑ์ให้คะแนน"));
     article.append(el("div", { class: "question-actions" }, el("button", {
       class: "button primary", type: "button", text: "เลือกใช้ข้อนี้",
       "aria-label": "เลือกใช้ตัวเลือกที่ " + number,
@@ -575,7 +591,7 @@ function edit(q = null, preset = q) {
   byId("prompt").value = q?.prompt ?? "";
   byId("options").value = q?.options.join("\n") ?? "";
   byId("answer").value = q?.answer ?? "";
-  byId("rationale").value = q?.rationale ?? "";
+  byId("rationale").value = q ? markingRationale(q, b.slots.find(s => s.id === q.slot), b) ?? "" : "";
   byId("script").value = q?.script ?? "";
   byId("form-error").textContent = "";
   byId("editor").showModal();
@@ -662,13 +678,14 @@ async function exportPdf(keyOnly = false) {
   renderChecks(b, result);
   try {
     const title = (keyOnly ? "เฉลย " : "ข้อสอบ ") + b.level + " " + b.subject;
-    const subtitle = "ปีการศึกษา 2569 · " + b.total + " ข้อ · 100 คะแนน" + (b.time ? " · " + b.time + " นาที" : "");
+    const subtitle = (b.sourceTotal ? "ชุดฝึกสอบ · " : "") + "ปีการศึกษา 2569 · " + b.total + " ข้อ · 100 คะแนน" +
+      (b.time ? " · " + b.time + " นาที" : "");
     const content = sortQuestions(b, result.chosen).map((q, index) => {
       const slot = b.slots.find(s => s.id === q.slot);
       const heading = (index + 1) + ". " + (keyOnly ? displayAnswer(q, slot) : q.prompt) +
         " (" + formats[slot.format].points[b.id] + " คะแนน)";
       const detail = slot.standard + " " + q.indicator + (q.linked ? " ร่วม " + q.linked : "") + " · " + formats[slot.format].label;
-      const keyLines = [detail, q.rationale, q.script && "บทอ่านสำหรับผู้คุมสอบ\n" + q.script].filter(Boolean);
+      const keyLines = [detail, markingRationale(q, slot, b), q.script && "บทอ่านสำหรับผู้คุมสอบ\n" + q.script].filter(Boolean);
       const lines = keyOnly ? keyLines : q.options.map((option, pos) => (pos + 1) + ") " + option);
       const answerLines = keyOnly || ["mc4", "mc5"].includes(slot.format) ? 0 : ["essay", "show", "mixed", "open"].includes(slot.format) ? 4 : 1;
       return { heading, lines, answerLines };

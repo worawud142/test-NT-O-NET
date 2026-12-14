@@ -5,7 +5,7 @@ window.examData = {
       "id": "nt-math",
       "level": "NT ป.3",
       "subject": "คณิตศาสตร์",
-      "total": 30,
+      "total": 25,
       "time": null,
       "source": "โครงสร้าง NT คณิต ป.3-2569.pdf",
       "slots": [
@@ -49,7 +49,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 4
+          "count": 3
         },
         {
           "id": "s4",
@@ -77,7 +77,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 2
         },
         {
           "id": "s6",
@@ -133,7 +133,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 2
         },
         {
           "id": "s10",
@@ -147,7 +147,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 2
         },
         {
           "id": "s11",
@@ -161,7 +161,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 2
+          "count": 1
         },
         {
           "id": "s12",
@@ -248,13 +248,17 @@ window.examData = {
           "count": 1
         }
       ],
-      "note": "ผัง NT ไม่ระบุจำนวนตัวเลือกและเวลาสอบ เว็บตั้งข้อเลือกตอบไว้ 4 ตัวเลือก"
+      "note": "ผัง NT ไม่ระบุจำนวนตัวเลือกและเวลาสอบ เว็บตั้งข้อเลือกตอบไว้ 4 ตัวเลือก",
+      "sourceTotal": 30,
+      "sourceRubricPoints": {
+        "fill": 4
+      }
     },
     {
       "id": "nt-thai",
       "level": "NT ป.3",
       "subject": "ภาษาไทย",
-      "total": 30,
+      "total": 25,
       "time": null,
       "source": "โครงสร้าง NT ภาษาไทย ป.3-2569.pdf",
       "slots": [
@@ -270,7 +274,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 2
         },
         {
           "id": "s2",
@@ -284,7 +288,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 2
+          "count": 1
         },
         {
           "id": "s3",
@@ -298,7 +302,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 2
+          "count": 1
         },
         {
           "id": "s4",
@@ -438,7 +442,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 2
         },
         {
           "id": "s14",
@@ -452,7 +456,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 2
         },
         {
           "id": "s15",
@@ -525,13 +529,17 @@ window.examData = {
           "count": 1
         }
       ],
-      "note": "ผัง NT ไม่ระบุจำนวนตัวเลือกและเวลาสอบ เว็บตั้งข้อเลือกตอบไว้ 4 ตัวเลือก"
+      "note": "ผัง NT ไม่ระบุจำนวนตัวเลือกและเวลาสอบ เว็บตั้งข้อเลือกตอบไว้ 4 ตัวเลือก",
+      "sourceTotal": 30,
+      "sourceRubricPoints": {
+        "short": 5
+      }
     },
     {
       "id": "p6-thai",
       "level": "O-NET ป.6",
       "subject": "ภาษาไทย",
-      "total": 22,
+      "total": 25,
       "time": 90,
       "source": "TB_61ThP6 O_NET69.pdf",
       "slots": [
@@ -559,7 +567,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 6
+          "count": 7
         },
         {
           "id": "s2",
@@ -621,7 +629,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 4
         },
         {
           "id": "s5",
@@ -655,7 +663,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 6
+          "count": 7
         },
         {
           "id": "s6",
@@ -697,13 +705,14 @@ window.examData = {
           "format": "essay",
           "count": 1
         }
-      ]
+      ],
+      "sourceTotal": 22
     },
     {
       "id": "p6-eng",
       "level": "O-NET ป.6",
       "subject": "ภาษาอังกฤษ",
-      "total": 32,
+      "total": 25,
       "time": 60,
       "source": "TB_63EngP6 O_NET69.pdf",
       "slots": [
@@ -723,7 +732,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 6
+          "count": 5
         },
         {
           "id": "s2",
@@ -753,7 +762,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 10
+          "count": 8
         },
         {
           "id": "s3",
@@ -775,7 +784,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 6
+          "count": 4
         },
         {
           "id": "s4",
@@ -807,7 +816,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 4
+          "count": 3
         },
         {
           "id": "s6",
@@ -821,15 +830,16 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 4
+          "count": 3
         }
-      ]
+      ],
+      "sourceTotal": 32
     },
     {
       "id": "p6-math",
       "level": "O-NET ป.6",
       "subject": "คณิตศาสตร์",
-      "total": 15,
+      "total": 25,
       "time": 60,
       "source": "TB_64MaP6 O_NET69.pdf",
       "slots": [
@@ -861,7 +871,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 4
+          "count": 7
         },
         {
           "id": "s2",
@@ -891,7 +901,7 @@ window.examData = {
             ]
           ],
           "format": "numeric",
-          "count": 2
+          "count": 3
         },
         {
           "id": "s3",
@@ -905,7 +915,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 1
+          "count": 2
         },
         {
           "id": "s4",
@@ -939,7 +949,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 4
+          "count": 7
         },
         {
           "id": "s5",
@@ -987,7 +997,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 1
+          "count": 2
         },
         {
           "id": "s7",
@@ -1005,7 +1015,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 1
+          "count": 2
         },
         {
           "id": "s8",
@@ -1025,13 +1035,14 @@ window.examData = {
           "format": "numeric",
           "count": 1
         }
-      ]
+      ],
+      "sourceTotal": 15
     },
     {
       "id": "p6-sci",
       "level": "O-NET ป.6",
       "subject": "วิทยาศาสตร์",
-      "total": 20,
+      "total": 25,
       "time": 60,
       "source": "TB_65SciP6 O_NET69.pdf",
       "slots": [
@@ -1073,7 +1084,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 1
+          "count": 2
         },
         {
           "id": "s3",
@@ -1163,7 +1174,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 4
         },
         {
           "id": "s6",
@@ -1251,7 +1262,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 4
         },
         {
           "id": "s8",
@@ -1377,7 +1388,7 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 3
+          "count": 4
         },
         {
           "id": "s11",
@@ -1423,10 +1434,14 @@ window.examData = {
             ]
           ],
           "format": "mc4",
-          "count": 2
+          "count": 3
         }
       ],
-      "note": "ผังระบุการบูรณาการทักษะกระบวนการทางวิทยาศาสตร์และทักษะแห่งศตวรรษที่ 21 ในสาระที่ 1–4 และบางข้อบูรณาการหลายตัวชี้วัด"
+      "note": "ผังระบุการบูรณาการทักษะกระบวนการทางวิทยาศาสตร์และทักษะแห่งศตวรรษที่ 21 ในสาระที่ 1–4 และบางข้อบูรณาการหลายตัวชี้วัด",
+      "sourceTotal": 20,
+      "sourceRubricPoints": {
+        "complex": 5
+      }
     },
     {
       "id": "m3-thai",
@@ -3021,12 +3036,12 @@ window.examData = {
     "mc4": {
       "label": "เลือกตอบ 4 ตัวเลือก",
       "points": {
-        "nt-math": 3,
-        "nt-thai": 3,
-        "p6-thai": 4,
-        "p6-eng": 3.125,
-        "p6-math": 6.5,
-        "p6-sci": 5,
+        "nt-math": 3.6,
+        "nt-thai": 3.8,
+        "p6-thai": 3.5,
+        "p6-eng": 4,
+        "p6-math": 3.75,
+        "p6-sci": 4,
         "m3-thai": 2.36,
         "m3-eng": 3.125,
         "m3-math": 4.75,
@@ -3042,7 +3057,7 @@ window.examData = {
     "order": {
       "label": "เรียงลำดับ",
       "points": {
-        "p6-thai": 5,
+        "p6-thai": 4.5,
         "m3-eng": 3.125,
         "m3-sci": 2.75
       }
@@ -3050,14 +3065,14 @@ window.examData = {
     "numeric": {
       "label": "ระบายตัวเลข",
       "points": {
-        "p6-math": 7.125,
+        "p6-math": 5,
         "m3-math": 6
       }
     },
     "complex": {
       "label": "เลือกตอบเชิงซ้อน",
       "points": {
-        "p6-sci": 5,
+        "p6-sci": 4,
         "m3-math": 4.75,
         "m3-sci": 4
       }
@@ -3083,7 +3098,7 @@ window.examData = {
     "fill": {
       "label": "เติมคำตอบ",
       "points": {
-        "nt-math": 4
+        "nt-math": 4.8
       }
     },
     "show": {
@@ -3095,7 +3110,7 @@ window.examData = {
     "short": {
       "label": "เขียนตอบสั้น",
       "points": {
-        "nt-thai": 5
+        "nt-thai": 4.4
       }
     },
     "open": {

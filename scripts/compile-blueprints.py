@@ -144,6 +144,30 @@ onet("m3-sci", "วิทยาศาสตร์", 35, 90, "TB_95SciM3 O_NET69.
     ("ว 3.1", {"mc4": 2}), ("ว 3.2", {"mc4": 4, "complex": 1}), ("ว 4.1", {"mc4": 2}), ("ว 4.2", {"mc4": 2}),
 ], "หน้าสรุประบุ 120 ตัวชี้วัด แต่ยอดแยกตามมาตรฐานรวม 124 รหัส เว็บใช้รหัสตามรายการในแต่ละมาตรฐานและใช้โควตาข้อสอบตามผัง")
 
+# Change the site quotas after assigning the source slots so question IDs stay stable.
+# The numbers are per-slot in source order, keeping every original standard/format slot.
+short_sets = {
+    "nt-math": ((1, 1, 3, 1, 2, 2, 1, 1, 2, 2, 1, 1, 2, 1, 1, 2, 1), {"mc4": 3.6, "fill": 4.8}, ("fill",)),
+    "nt-thai": ((2, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 1, 1), {"mc4": 3.8, "short": 4.4}, ("short",)),
+    "p6-thai": ((7, 2, 1, 4, 7, 3, 1), {"mc4": 3.5, "order": 4.5}, ()),
+    "p6-eng": ((5, 8, 4, 2, 3, 3), {"mc4": 4}, ()),
+    "p6-math": ((7, 3, 2, 7, 1, 2, 2, 1), {"mc4": 3.75, "numeric": 5}, ()),
+    "p6-sci": ((1, 2, 1, 1, 4, 1, 4, 2, 2, 4, 3), {"mc4": 4, "complex": 4}, ("complex",)),
+}
+
+for b in blueprints:
+    if b["id"] not in short_sets:
+        continue
+    quotas, weights, rubric_formats = short_sets[b["id"]]
+    b["sourceTotal"] = b["total"]
+    b["total"] = 25
+    if rubric_formats:
+        b["sourceRubricPoints"] = {form: formats[form]["points"][b["id"]] for form in rubric_formats}
+    for slot, quota in zip(b["slots"], quotas, strict=True):
+        slot["count"] = quota
+    for form, points in weights.items():
+        formats[form]["points"][b["id"]] = points
+
 for b in blueprints:
     assert sum(s["count"] for s in b["slots"]) == b["total"], b["id"]
     assert abs(sum(s["count"] * formats[s["format"]]["points"][b["id"]] for s in b["slots"]) - 100) < 1e-6, b["id"]
